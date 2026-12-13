@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Pricing Plans — Task 2</title>
+  
+  <!-- Google Fonts: Inter for crisp, modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Configuration & Keyframe Animations -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cocoa: {
+              950: '#1E120B', // Deep Dark Espresso Brown
+              900: '#2B1B12', // Dark Brown Surface
+              800: '#3D2618', // Rich Roast Brown
+              700: '#4A2E1B', // Deep Milk Chocolate
+              600: '#5C3A21', // Milk Chocolate
+              500: '#784E2E', // Warm Caramel Chocolate
+              200: '#D6C3B3', // Soft Cream Cocoa
+              100: '#EFE5DC', // Warm Vanilla Cream
+            },
+            butter: {
+              50: '#FFFBEB',
+              100: '#FEF3C7', // Soft Butter Cream
+              200: '#FDE68A', // Warm Butter Yellow
+              300: '#FCD34D', // Golden Butter
+              400: '#FACC15', // Rich Butter Yellow
+              500: '#EAB308', // Deep Golden Butter
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom styles for smooth card transitions, hover elevation, and warm butter-yellow ambient glow */
+    body {
+      background-color: #1E120B;
+      background-image: 
+        radial-gradient(at 15% 0%, rgba(253, 230, 138, 0.12) 0px, transparent 50%),
+        radial-gradient(at 85% 10%, rgba(92, 58, 33, 0.35) 0px, transparent 55%),
+        radial-gradient(at 50% 100%, rgba(74, 46, 27, 0.28) 0px, transparent 60%);
+      min-height: 100vh;
+    }
+
+    /* Card hover lift, glow, and smooth filter entrance */
+    .pricing-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  opacity 0.3s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 38px -10px rgba(0, 0, 0, 0.55), 
+                  0 8px 20px -6px rgba(253, 230, 138, 0.14),
+                  0 0 0 1px rgba(253, 230, 138, 0.45);
+    }
+
+    /* Highlighted Popular Card subtle warm butter-yellow ambient glow */
+    .pricing-card.popular-card {
+      box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.5),
+                  0 0 28px -4px rgba(250, 204, 21, 0.18);
+    }
+
+    .pricing-card.popular-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 26px 48px -12px rgba(0, 0, 0, 0.65), 
+                  0 10px 26px -4px rgba(250, 204, 21, 0.28),
+                  0 0 0 2px rgba(253, 230, 138, 0.85);
+    }
+
+    /* Keyframe animation when filtering cards */
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-in {
+      animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Keyframe animation for price numbers updating */
+    @keyframes pricePop {
+      0% {
+        opacity: 0.3;
+        transform: translateY(-6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-price {
+      display: inline-block;
+      animation: pricePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="text-cocoa-100 antialiased selection:bg-butter-300 selection:text-cocoa-950">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+    
+    <!-- Header Section -->
+    <header class="text-center max-w-3xl mx-auto mb-12">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-cocoa-700/80 text-butter-200 border border-butter-200/25 mb-4">
+        <svg class="w-3.5 h-3.5 text-butter-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        Transparent & Flexible Pricing
+      </span>
+      
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-butter-100 mb-4">
+        Plans that scale with your ambition
+      </h1>
+      
+      <p class="text-base sm:text-lg text-cocoa-200 leading-relaxed">
+        Start free or upgrade as your team grows. Switch between monthly and annual billing anytime, or filter plans tailored to your workflow.
+      </p>
+    </header>
+
+    <!-- Interactive Controls Bar: Billing Toggle & Category Filter Buttons -->
+    <section aria-label="Pricing Controls" class="flex flex-col md:flex-row items-center justify-between gap-6 bg-cocoa-900/90 backdrop-blur-md border border-cocoa-600/70 rounded-2xl p-4 sm:p-5 shadow-lg shadow-black/30 mb-12 max-w-5xl mx-auto">
+      
+      <!-- 1. Category Filter Buttons (All / Basic / Premium) -->
+      <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Filter pricing plans">
+        <span class="text-xs font-semibold uppercase tracking-wider text-cocoa-200/70 mr-1 hidden sm:inline">Filter:</span>
+        
+        <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-butter-300 text-cocoa-950 shadow-sm cursor-pointer">
+          All Plans <span class="ml-1 text-xs opacity-75">(4)</span>
+        </button>
+        
+        <button type="button" data-filter="basic" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-cocoa-700/70 text-cocoa-100 hover:bg-cocoa-600 cursor-pointer">
+          Basic <span class="ml-1 text-xs opacity-75">(2)</span>
+        </button>
+        
+        <button type="button" data-filter="premium" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 bg-cocoa-700/70 text-cocoa-100 hover:bg-cocoa-600 cursor-pointer">
+          Premium <span class="ml-1 text-xs opacity-75">(2)</span>
+        </button>
+      </div>
+
+      <!-- Divider on desktop -->
+      <div class="hidden md:block h-8 w-px bg-cocoa-600/70"></div>
+
+      <!-- 2. Monthly / Yearly Billing Toggle Switch -->
+      <div class="flex items-center gap-3.5">
+        <span id="label-monthly" class="text-sm font-bold text-butter-200 transition-colors duration-200 cursor-pointer">
+          Monthly
+        </span>
+
+        <!-- Accessible Toggle Switch Button -->
+        <button 
+          type="button" 
+          id="billing-toggle" 
+          role="switch" 
+          aria-checked="false" 
+          aria-label="Toggle annual billing"
+          class="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cocoa-600 transition-colors duration-300 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-butter-300 focus-visible:ring-offset-2 focus-visible:ring-offset-cocoa-900"
+          style="width: 3.25rem;"
+        >
+          <span 
+            id="toggle-knob" 
+            class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-butter-100 shadow-md ring-0 transition duration-300 ease-in-out translate-x-0"
+          ></span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <span id="label-yearly" class="text-sm font-medium text-cocoa-200 transition-colors duration-200 cursor-pointer">
+            Yearly
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-butter-200/15 text-butter-200 border border-butter-200/30">
+            Save 20%
+          </span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Responsive Pricing Cards Grid -->
+    <main id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-stretch">
+      
+      <!-- ==================== CARD 1: STARTER (Basic) ==================== -->
+      <article 
+        class="pricing-card flex flex-col justify-between bg-cocoa-900 rounded-2xl border border-cocoa-600/80 p-6 sm:p-7 relative"
+        data-category="basic"
+        data-plan-name="Starter"
+        data-monthly="12"
+        data-yearly="9"
+      >
+        <div>
+          <!-- Card Header: Icon + Category Tag -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-cocoa-700/80 text-butter-200 flex items-center justify-center border border-cocoa-500/40">
+              <!-- Rocket / Spark SVG Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-cocoa-700/80 text-cocoa-200 border border-cocoa-600/50">
+              Basic
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="text-xl font-bold text-butter-100 mb-2">Starter</h2>
+          <p class="text-sm text-cocoa-200 leading-relaxed mb-6">
+            Essential tools for solo creators and hobbyists launching their first project.
+          </p>
+
+          <!-- Dynamic Price Block -->
+          <div class="mb-6 pb-6 border-b border-cocoa-700">
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-butter-200">$</span>
+              <span class="price-amount text-4xl sm:text-5xl font-extrabold tracking-tight text-butter-100">12</span>
+              <span class="text-sm font-medium text-cocoa-200">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-cocoa-200/75 mt-1.5 font-medium">
+              Billed monthly • Cancel anytime
+            </p>
+          </div>
+
+          <!-- Feature List -->
+          <ul class="space-y-3.5 text-sm text-cocoa-100 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Up to <strong class="text-butter-200">3 active projects</strong></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>5 GB secure cloud storage</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Basic analytics dashboard</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Community forum support</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Call to Action Button -->
+        <button 
+          type="button" 
+          class="select-plan-btn w-full py-3 px-4 rounded-xl text-sm font-semibold text-butter-100 bg-cocoa-600 hover:bg-cocoa-500 border border-cocoa-500/40 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+        >
+          Get Started
+        </button>
+      </article>
+
+      <!-- ==================== CARD 2: GROWTH (Basic) ==================== -->
+      <article 
+        class="pricing-card flex flex-col justify-between bg-cocoa-900 rounded-2xl border border-cocoa-600/80 p-6 sm:p-7 relative"
+        data-category="basic"
+        data-plan-name="Growth"
+        data-monthly="29"
+        data-yearly="23"
+      >
+        <div>
+          <!-- Card Header: Icon + Category Tag -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-cocoa-700/80 text-butter-200 flex items-center justify-center border border-cocoa-500/40">
+              <!-- Trending Up / Growth SVG Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-cocoa-700/80 text-cocoa-200 border border-cocoa-600/50">
+              Basic
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="text-xl font-bold text-butter-100 mb-2">Growth</h2>
+          <p class="text-sm text-cocoa-200 leading-relaxed mb-6">
+            Designed for freelancers and small teams collaborating on client work.
+          </p>
+
+          <!-- Dynamic Price Block -->
+          <div class="mb-6 pb-6 border-b border-cocoa-700">
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-butter-200">$</span>
+              <span class="price-amount text-4xl sm:text-5xl font-extrabold tracking-tight text-butter-100">29</span>
+              <span class="text-sm font-medium text-cocoa-200">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-cocoa-200/75 mt-1.5 font-medium">
+              Billed monthly • Cancel anytime
+            </p>
+          </div>
+
+          <!-- Feature List -->
+          <ul class="space-y-3.5 text-sm text-cocoa-100 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Up to <strong class="text-butter-200">15 active projects</strong></span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>50 GB high-speed storage</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Custom domains & SSL</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Priority email support (24h)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Call to Action Button -->
+        <button 
+          type="button" 
+          class="select-plan-btn w-full py-3 px-4 rounded-xl text-sm font-semibold text-butter-100 bg-cocoa-600 hover:bg-cocoa-500 border border-cocoa-500/40 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+        >
+          Get Started
+        </button>
+      </article>
+
+      <!-- ==================== CARD 3: PRO (Premium + MOST POPULAR) ==================== -->
+      <article 
+        class="pricing-card popular-card flex flex-col justify-between bg-gradient-to-b from-cocoa-700 to-cocoa-900 rounded-2xl border-2 border-butter-300 p-6 sm:p-7 relative"
+        data-category="premium"
+        data-plan-name="Pro"
+        data-monthly="59"
+        data-yearly="47"
+      >
+        <!-- Prominent "Most Popular" Floating Badge -->
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-butter-300 to-butter-400 text-cocoa-950 shadow-md">
+            <svg class="w-3.5 h-3.5 text-cocoa-950" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            Most Popular
+          </span>
+        </div>
+
+        <div>
+          <!-- Card Header: Icon + Category Tag -->
+          <div class="flex items-center justify-between mb-5 mt-1">
+            <div class="w-12 h-12 rounded-xl bg-butter-300/15 text-butter-300 flex items-center justify-center border border-butter-300/35">
+              <!-- Crown / Gem SVG Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-butter-300/15 text-butter-200 border border-butter-300/30">
+              Premium
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="text-xl font-bold text-butter-100 mb-2">Pro</h2>
+          <p class="text-sm text-cocoa-200 leading-relaxed mb-6">
+            Advanced automation, real-time insights, and unlimited scale for fast-moving teams.
+          </p>
+
+          <!-- Dynamic Price Block -->
+          <div class="mb-6 pb-6 border-b border-cocoa-600/80">
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-butter-300">$</span>
+              <span class="price-amount text-4xl sm:text-5xl font-extrabold tracking-tight text-butter-300">59</span>
+              <span class="text-sm font-medium text-cocoa-200">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-cocoa-200/80 mt-1.5 font-medium">
+              Billed monthly • Cancel anytime
+            </p>
+          </div>
+
+          <!-- Feature List -->
+          <ul class="space-y-3.5 text-sm text-cocoa-100 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong class="text-butter-200">Unlimited</strong> active projects</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>500 GB NVMe cloud storage</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>AI workflow automations & API</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>24/7 live chat & Slack support</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Primary Call to Action Button -->
+        <button 
+          type="button" 
+          class="select-plan-btn w-full py-3 px-4 rounded-xl text-sm font-bold text-cocoa-950 bg-butter-300 hover:bg-butter-400 shadow-lg shadow-butter-400/20 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+        >
+          Get Started with Pro
+        </button>
+      </article>
+
+      <!-- ==================== CARD 4: ENTERPRISE (Premium) ==================== -->
+      <article 
+        class="pricing-card flex flex-col justify-between bg-cocoa-900 rounded-2xl border border-cocoa-600/80 p-6 sm:p-7 relative"
+        data-category="premium"
+        data-plan-name="Enterprise"
+        data-monthly="129"
+        data-yearly="103"
+      >
+        <div>
+          <!-- Card Header: Icon + Category Tag -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-xl bg-cocoa-700/80 text-butter-200 flex items-center justify-center border border-cocoa-500/40">
+              <!-- Shield / Building Enterprise SVG Icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-butter-300/15 text-butter-200 border border-butter-300/30">
+              Premium
+            </span>
+          </div>
+
+          <!-- Title & Description -->
+          <h2 class="text-xl font-bold text-butter-100 mb-2">Enterprise</h2>
+          <p class="text-sm text-cocoa-200 leading-relaxed mb-6">
+            Dedicated infrastructure, custom compliance, and white-glove onboarding at scale.
+          </p>
+
+          <!-- Dynamic Price Block -->
+          <div class="mb-6 pb-6 border-b border-cocoa-700">
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-butter-200">$</span>
+              <span class="price-amount text-4xl sm:text-5xl font-extrabold tracking-tight text-butter-100">129</span>
+              <span class="text-sm font-medium text-cocoa-200">/month</span>
+            </div>
+            <p class="billing-subtext text-xs text-cocoa-200/75 mt-1.5 font-medium">
+              Billed monthly • Cancel anytime
+            </p>
+          </div>
+
+          <!-- Feature List -->
+          <ul class="space-y-3.5 text-sm text-cocoa-100 mb-8">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span><strong class="text-butter-200">Unlimited</strong> seats & workspaces</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>5 TB dedicated storage + backups</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>SAML SSO, SOC2 & audit logs</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-butter-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Dedicated solutions engineer</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Call to Action Button -->
+        <button 
+          type="button" 
+          class="select-plan-btn w-full py-3 px-4 rounded-xl text-sm font-semibold text-butter-100 bg-cocoa-600 hover:bg-cocoa-500 border border-cocoa-500/40 active:scale-[0.99] transition-all duration-200 cursor-pointer"
+        >
+          Get Started
+        </button>
+      </article>
+
+    </main>
+
+    <!-- Trust Footer Note -->
+    <footer class="mt-14 text-center text-sm text-cocoa-200/75">
+      <p>All plans include a 14-day free trial. No credit card required to start.</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Toast Notification Container (Replaces alert() cleanly) -->
+  <div 
+    id="toast-notification" 
+    role="status" 
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-cocoa-700 text-cocoa-100 rounded-2xl shadow-2xl shadow-black/60 border border-butter-300/40 p-4 flex items-start gap-3.5 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 ease-out"
+  >
+    <div class="w-9 h-9 rounded-xl bg-butter-300/20 text-butter-300 flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <div class="flex-1">
+      <h3 id="toast-title" class="text-sm font-bold text-butter-100">Plan Selected</h3>
+      <p id="toast-message" class="text-xs text-cocoa-200 mt-1 leading-relaxed">
+        You selected the Pro plan.
+      </p>
+    </div>
+    <button 
+      type="button" 
+      id="toast-close" 
+      aria-label="Close notification"
+      class="text-cocoa-200 hover:text-butter-200 p-1 rounded-lg transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Vanilla JavaScript: DOM Manipulation, Event Listeners & Dynamic Updates -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. STATE & DOM ELEMENT REFERENCES
+      // =========================================================================
+      let isYearly = false; // Tracks current billing cycle (false = Monthly, true = Yearly)
+      let activeFilter = 'all'; // Tracks current category filter ('all', 'basic', 'premium')
+      let toastTimeout = null;
+
+      // Billing Toggle Elements
+      const billingToggle = document.getElementById('billing-toggle');
+      const toggleKnob = document.getElementById('toggle-knob');
+      const labelMonthly = document.getElementById('label-monthly');
+      const labelYearly = document.getElementById('label-yearly');
+
+      // Filter Buttons & Pricing Cards
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const pricingCards = document.querySelectorAll('.pricing-card');
+      const planButtons = document.querySelectorAll('.select-plan-btn');
+
+      // Toast Notification Elements
+      const toast = document.getElementById('toast-notification');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+
+      // =========================================================================
+      // 2. DYNAMIC PRICE & BILLING CYCLE UPDATES
+      // =========================================================================
+      function updateBillingCycle(yearlySelected) {
+        isYearly = yearlySelected;
+
+        // Update ARIA state and toggle switch visual position
+        billingToggle.setAttribute('aria-checked', String(isYearly));
+        if (isYearly) {
+          billingToggle.classList.remove('bg-cocoa-600');
+          billingToggle.classList.add('bg-butter-300');
+          toggleKnob.classList.remove('translate-x-0', 'bg-butter-100');
+          toggleKnob.classList.add('translate-x-6', 'bg-cocoa-950');
+
+          // Highlight Yearly label
+          labelYearly.classList.remove('text-cocoa-200', 'font-medium');
+          labelYearly.classList.add('text-butter-200', 'font-bold');
+          labelMonthly.classList.remove('text-butter-200', 'font-bold');
+          labelMonthly.classList.add('text-cocoa-200', 'font-medium');
+        } else {
+          billingToggle.classList.remove('bg-butter-300');
+          billingToggle.classList.add('bg-cocoa-600');
+          toggleKnob.classList.remove('translate-x-6', 'bg-cocoa-950');
+          toggleKnob.classList.add('translate-x-0', 'bg-butter-100');
+
+          // Highlight Monthly label
+          labelMonthly.classList.remove('text-cocoa-200', 'font-medium');
+          labelMonthly.classList.add('text-butter-200', 'font-bold');
+          labelYearly.classList.remove('text-butter-200', 'font-bold');
+          labelYearly.classList.add('text-cocoa-200', 'font-medium');
+        }
+
+        // Loop through each card and dynamically update price & subtext
+        pricingCards.forEach((card) => {
+          const priceEl = card.querySelector('.price-amount');
+          const subtextEl = card.querySelector('.billing-subtext');
+          const monthlyPrice = Number(card.dataset.monthly);
+          const yearlyPrice = Number(card.dataset.yearly);
+
+          const activePrice = isYearly ? yearlyPrice : monthlyPrice;
+          const annualTotal = yearlyPrice * 12;
+
+          // Re-trigger CSS pop animation on price change
+          priceEl.classList.remove('animate-price');
+          void priceEl.offsetWidth; // Force reflow so animation restarts
+          priceEl.textContent = activePrice;
+          priceEl.classList.add('animate-price');
+
+          // Update billing cycle description underneath the price
+          if (isYearly) {
+            subtextEl.innerHTML = `<span class="text-butter-300 font-semibold">$${annualTotal} billed yearly</span> • Save 20%`;
+          } else {
+            subtextEl.textContent = 'Billed monthly • Cancel anytime';
+          }
+        });
+      }
+
+      // Event listeners for toggle button and clickable text labels
+      billingToggle.addEventListener('click', () => updateBillingCycle(!isYearly));
+      labelMonthly.addEventListener('click', () => updateBillingCycle(false));
+      labelYearly.addEventListener('click', () => updateBillingCycle(true));
+
+      // =========================================================================
+      // 3. CATEGORY FILTERING & ACTIVE BUTTON STYLING
+      // =========================================================================
+      function filterCards(selectedCategory) {
+        activeFilter = selectedCategory;
+
+        // Update active button styles
+        filterButtons.forEach((btn) => {
+          const btnCategory = btn.dataset.filter;
+          if (btnCategory === activeFilter) {
+            btn.classList.remove('bg-cocoa-700/70', 'text-cocoa-100', 'hover:bg-cocoa-600');
+            btn.classList.add('active', 'bg-butter-300', 'text-cocoa-950', 'shadow-sm');
+          } else {
+            btn.classList.remove('active', 'bg-butter-300', 'text-cocoa-950', 'shadow-sm');
+            btn.classList.add('bg-cocoa-700/70', 'text-cocoa-100', 'hover:bg-cocoa-600');
+          }
+        });
+
+        // Show or hide cards matching the selected filter
+        pricingCards.forEach((card) => {
+          const cardCategory = card.dataset.category;
+          const shouldShow = activeFilter === 'all' || cardCategory === activeFilter;
+
+          if (shouldShow) {
+            card.classList.remove('hidden', 'animate-card-in');
+            void card.offsetWidth; // Trigger reflow for smooth entrance animation
+            card.classList.add('animate-card-in');
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('animate-card-in');
+          }
+        });
+      }
+
+      // Attach click event listeners to all filter buttons
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          filterCards(button.dataset.filter);
+        });
+      });
+
+      // =========================================================================
+      // 4. INTERACTIVE PLAN SELECTION & TOAST FEEDBACK
+      // =========================================================================
+      function showToast(planName, price, billingPeriod) {
+        toastTitle.textContent = `${planName} Plan Selected!`;
+        toastMessage.textContent = `Starting your 14-day free trial at $${price}/mo (${billingPeriod} billing).`;
+
+        // Slide toast into view
+        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        // Clear any existing auto-hide timer
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(hideToast, 4500);
+      }
+
+      function hideToast() {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }
+
+      // Attach click listeners to each card's CTA button
+      planButtons.forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          const parentCard = event.target.closest('.pricing-card');
+          const planName = parentCard.dataset.planName;
+          const price = isYearly ? parentCard.dataset.yearly : parentCard.dataset.monthly;
+          const billingPeriod = isYearly ? 'Yearly' : 'Monthly';
+
+          showToast(planName, price, billingPeriod);
+        });
+      });
+
+      toastClose.addEventListener('click', hideToast);
+    });
+  </script>
+</body>
+</html>

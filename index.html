@@ -786,64 +786,33 @@
   </script>
 </body>
 </html>
-<!-- Professional Footer Section -->
-    <footer class="mt-16 pt-10 pb-8 border-t border-burgundy-700/70 animate-entrance delay-500">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-burgundy-800/80 text-center sm:text-left">
+<!-- Compact, Mobile-Safe Footer -->
+    <footer class="mt-14 pt-8 pb-6 border-t border-burgundy-700/70 animate-entrance delay-500">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         
-        <!-- Brand / About Column (Spans full width on phone, 2 cols on desktop) -->
-        <div class="col-span-2 space-y-3 flex flex-col items-center sm:items-start">
+        <!-- Brand & Short Note -->
+        <div class="flex flex-col sm:flex-row items-center gap-2.5">
           <div class="inline-flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-copper-500 to-copper-400 flex items-center justify-center text-champagne-50 shadow-md shadow-copper-500/20">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-copper-500 to-copper-400 flex items-center justify-center text-champagne-50 shadow-sm shadow-copper-500/20">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </span>
-            <span class="text-lg font-extrabold tracking-tight text-champagne-100">ScaleFlow</span>
+            <span class="text-base font-extrabold tracking-tight text-champagne-100">ScaleFlow</span>
           </div>
-          <p class="text-sm text-burgundy-200/85 max-w-sm leading-relaxed">
-            Flexible, transparent pricing built for solo creators, growing teams, and enterprise organizations. All plans include a 14-day free trial with no credit card required.
+          <span class="hidden sm:inline text-burgundy-600">•</span>
+          <p class="text-xs text-burgundy-200/80">
+            14-day free trial on all plans. No credit card required.
           </p>
         </div>
 
-        <!-- Product Links Column (Left column on phone) -->
-        <div class="text-left">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-copper-300 mb-3.5">Product</h3>
-          <ul class="space-y-2.5 text-sm text-burgundy-200">
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Pricing Plans</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Enterprise Security</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">API & Automations</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Compare Features</a></li>
-          </ul>
-        </div>
+        <!-- Clean Inline Links -->
+        <nav aria-label="Footer navigation" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-burgundy-200">
+          <a href="#pricing-grid" class="hover:text-copper-300 transition-colors duration-200">Plans</a>
+          <a href="#pricing-grid" class="hover:text-copper-300 transition-colors duration-200">Privacy</a>
+          <a href="#pricing-grid" class="hover:text-copper-300 transition-colors duration-200">Terms</a>
+          <span class="text-burgundy-200/60">&copy; 2026 ScaleFlow</span>
+        </nav>
 
-        <!-- Support & Legal Column (Right column on phone) -->
-        <div class="text-left">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-copper-300 mb-3.5">Support</h3>
-          <ul class="space-y-2.5 text-sm text-burgundy-200">
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Documentation</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">24/7 Live Help</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Privacy Policy</a></li>
-            <li><a href="#pricing-grid" class="hover:text-champagne-100 transition-colors duration-200">Terms of Service</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Bottom Copyright & Social Bar -->
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-burgundy-200/75">
-        <p>&copy; 2026 ScaleFlow Inc. All rights reserved.</p>
-        
-        <div class="flex items-center gap-3">
-          <a href="#" aria-label="GitHub" class="w-8 h-8 rounded-lg bg-burgundy-800/90 border border-burgundy-700/70 flex items-center justify-center text-burgundy-200 hover:text-champagne-50 hover:bg-copper-500 hover:border-copper-400 hover:-translate-y-0.5 transition-all duration-200">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-burgundy-800/90 border border-burgundy-700/70 flex items-center justify-center text-burgundy-200 hover:text-champagne-50 hover:bg-copper-500 hover:border-copper-400 hover:-translate-y-0.5 transition-all duration-200">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-            </svg>
-          </a>
-        </div>
       </div>
     </footer>
